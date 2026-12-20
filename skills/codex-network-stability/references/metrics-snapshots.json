@@ -1,0 +1,67 @@
+{
+  "note": "Read-only aggregates over ~/.codex/logs_2.sqlite from one machine on 2026-12-20 (Asia/Shanghai). The Codex log store rotates: pre-switch values were frozen before later queries. Counts are observations, not an exact billing counter.",
+  "definitions": {
+    "post_sampling_completed": "codex_core::session::turn rows containing 'post sampling token usage'; used as the common counter for completed model responses",
+    "responses_retry_all": "all codex_core::responses_retry rows",
+    "responses_retry_phrase": "codex_core::responses_retry rows containing 'retrying response stream'",
+    "http_fallbacks": "codex_core::client rows containing 'falling back to HTTP'",
+    "ws_success": "codex_api::endpoint::responses_websocket rows containing 'successfully connected to Responses WebSocket'",
+    "ws_failures": "codex_api::endpoint::responses_websocket rows containing 'failed to connect'",
+    "http_responses_ok": "codex_http_client::client rows containing 'Request completed' and /backend-api/codex/responses",
+    "http_responses_failed": "codex_http_client::client rows containing 'Request failed' and /backend-api/codex/responses"
+  },
+  "baseline_daily_captured_at_21_13": {
+    "day": "2026-12-20",
+    "window": "00:00:00 to 21:19:57 CST",
+    "post_sampling_completed": 219,
+    "responses_retry_all": 90,
+    "http_fallbacks": 17,
+    "ws_failures": 28,
+    "ws_success": 0
+  },
+  "baseline_last_30m": {
+    "window": "2026-12-20 20:49:57 to 21:19:57 CST",
+    "post_sampling_completed": 97,
+    "responses_retry_all": 35,
+    "responses_retry_phrase": 35,
+    "http_fallbacks": 7,
+    "ws_failures": 18,
+    "ws_success": 0,
+    "http_responses_ok": 99,
+    "http_responses_failed": 0
+  },
+  "transition_while_vpn_not_ready": {
+    "window": "2026-12-20 21:19:57 to 21:26:52 CST",
+    "note": "UniClash disconnected; VPN authorization/consent in progress. The first post-switch Codex WebSocket 101 is the start of the stable window.",
+    "post_sampling_completed": 2,
+    "responses_retry_all": 1,
+    "http_fallbacks": 0,
+    "ws_failures": 0,
+    "ws_success": 0,
+    "http_responses_ok": 2,
+    "http_responses_failed": 5
+  },
+  "stable_window_27m30s": {
+    "window": "2026-12-20 21:26:52 to 21:54:22 CST",
+    "note": "Observation stopped early at the user's request; this is not a full 30-minute test.",
+    "first_ws_101_at": "21:26:52",
+    "post_sampling_completed": 116,
+    "responses_retry_all": 0,
+    "responses_retry_phrase": 0,
+    "http_fallbacks": 0,
+    "ws_failures": 0,
+    "ws_success": 3,
+    "http_responses_ok": 0,
+    "http_responses_failed": 0
+  },
+  "log_rotation_reconstruction": {
+    "note": "Log rows rotated during observation. 66 completed responses were observed at 21:44:40; 50 later completed-response rows were still present at 21:54:22 (oldest remaining post-sampling row 21:42:08). 66 + 50 = 116.",
+    "observed_max_before_rotation": 66,
+    "rows_after_214440": 50,
+    "reconstructed_total": 116
+  },
+  "per_100_completed_responses": {
+    "before_last_30m": {"retries": 36.1, "ws_failures": 18.6, "http_fallbacks": 7.2},
+    "after_stable_window": {"retries": 0, "ws_failures": 0, "http_fallbacks": 0}
+  }
+}
